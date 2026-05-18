@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Perder um Homem em 10 Dias</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9f0f5; color: #333; max-width: 800px; margin: 40px auto; padding: 20px; }
+        h1 { color: #d81b60; text-align: center; }
+        h2 { color: #8e24aa; margin-top: 30px; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: grid; gap: 10px; }
+        input, button { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        button { background-color: #d81b60; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #c2185b; }
+        .regra-card { background: white; padding: 15px; margin: 15px 0; border-left: 5px solid #d81b60; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .tag { background: #eee; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+        .status-sucesso { background: #e8f5f2; color: #2e7d32; }
+        .status-andamento { background: #fff3e0; color: #ef6c00; }
+    </style>
+</head>
+<body>
+
+    <h1>🎬 Como Perder um Homem em 10 Dias</h1>
+    <p style="text-align: center; font-style: italic;">A lista de táticas infalíveis da Andie Anderson</p>
+
+    <h2>Adicionar Nova Tática</h2>
+    <form action="/adicionar" method="POST">
+        <input type="number" name="dia" placeholder="Dia (Ex: 4)" required>
+        <input type="text" name="tatica" placeholder="Qual é a tática/erro?" required>
+        <input type="text" name="reacao" placeholder="Qual foi a reação do Ben?" required>
+        <input type="text" name="status" placeholder="Status (Ex: Sucesso total, Em andamento)" required>
+        <button type="submit">Gravar no Diário de Matéria</button>
+    </form>
+
+    <hr style="border: 1px solid #ddd; margin: 40px 0;">
+
+    <h2>Táticas Cadastradas</h2>
+    
+    {% for regra in regras %}
+        <div class="regra-card">
+            <h3>Dia {{ regra.dia }}: {{ regra.tatica }}</h3>
+            <p><strong>Reação do Ben:</strong> {{ regra.reacao }}</p>
+            <p><strong>Status:</strong> 
+                <span class="tag {% if regra.status == 'Sucesso total' %}status-sucesso{% else %}status-andamento{% endif %}">
+                    {{ regra.status }}
+                </span>
+            </p>
+        </div>
+    {% else %}
+        <p>Nenhuma tática listada ainda. O Ben está a salvo por enquanto!</p>
+    {% endfor %}
+
+</body>
+</html>
